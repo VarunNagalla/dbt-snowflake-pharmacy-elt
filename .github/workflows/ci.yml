@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  dbt-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt ruff
+      - name: Lint Python
+        run: ruff check .
+      - name: Generate synthetic data and load RAW
+        run: |
+          python generate/generate_data.py
+          python scripts/load_raw.py
+      - name: dbt build (models + snapshot + 28 tests)
+        run: dbt build --profiles-dir . --target dev
+      - name: Second run is incremental and still passes
+        run: dbt build --profiles-dir . --target dev
