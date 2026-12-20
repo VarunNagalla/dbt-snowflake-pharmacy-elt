@@ -1,0 +1,25 @@
+ndc_code,drug_name,therapeutic_class,is_generic,is_maintenance,avg_unit_cost
+00001-0001,atorvastatin 20mg,Statins,true,true,0.18
+00001-0002,rosuvastatin 10mg,Statins,true,true,0.25
+00001-0003,lisinopril 10mg,Antihypertensives,true,true,0.09
+00001-0004,amlodipine 5mg,Antihypertensives,true,true,0.11
+00001-0005,losartan 50mg,Antihypertensives,true,true,0.15
+00001-0006,metformin 500mg,Diabetes,true,true,0.07
+00001-0007,glipizide 5mg,Diabetes,true,true,0.10
+00001-0008,insulin glargine pen,Diabetes,false,true,140.00
+00001-0009,semaglutide pen,Diabetes,false,true,950.00
+00001-0010,levothyroxine 50mcg,Thyroid,true,true,0.12
+00001-0011,sertraline 50mg,Antidepressants,true,true,0.14
+00001-0012,escitalopram 10mg,Antidepressants,true,true,0.13
+00001-0013,bupropion XL 150mg,Antidepressants,true,true,0.45
+00001-0014,albuterol inhaler,Respiratory,true,false,18.00
+00001-0015,fluticasone/salmeterol inhaler,Respiratory,false,true,95.00
+00001-0016,montelukast 10mg,Respiratory,true,true,0.20
+00001-0017,amoxicillin 500mg,Antibiotics,true,false,0.22
+00001-0018,azithromycin 250mg,Antibiotics,true,false,0.95
+00001-0019,omeprazole 20mg,Gastrointestinal,true,true,0.16
+00001-0020,pantoprazole 40mg,Gastrointestinal,true,true,0.19
+00001-0021,adalimumab pen,Specialty,false,true,2900.00
+00001-0022,apixaban 5mg,Anticoagulants,false,true,8.20
+00001-0023,warfarin 5mg,Anticoagulants,true,true,0.12
+00001-0024,gabapentin 300mg,Neurology,true,true,0.11
