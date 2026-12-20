@@ -1,0 +1,19 @@
+# Local development runs on DuckDB (no account needed). The `snowflake` target shows the production setup;
+# credentials come from environment variables and are never committed.
+pharmacy_elt:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: warehouse.duckdb
+      threads: 4
+    snowflake:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      authenticator: externalbrowser
+      role: TRANSFORMER
+      warehouse: TRANSFORM_WH
+      database: PHARMACY
+      schema: ANALYTICS
+      threads: 8

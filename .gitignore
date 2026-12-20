@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.venv/
+venv/
+
+# dbt / local warehouse (rebuilt with the commands in the README)
+target/
+dbt_packages/
+logs/
+warehouse.duckdb
+warehouse.duckdb.wal
+data/
+
+# Secrets / local config
+.env
+*.env
+.user.yml
+
+.DS_Store
+.vscode/
+.idea/

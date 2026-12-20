@@ -1,0 +1,36 @@
+name: pharmacy_elt
+version: "1.0.0"
+config-version: 2
+profile: pharmacy_elt
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  pharmacy_elt:
+    staging:
+      +materialized: view
+      +schema: staging
+    intermediate:
+      +materialized: ephemeral
+    marts:
+      +materialized: table
+      +schema: marts
+
+seeds:
+  pharmacy_elt:
+    +schema: reference
+    drug_reference:
+      +column_types:
+        ndc_code: varchar
+        is_generic: boolean
+        is_maintenance: boolean
+        avg_unit_cost: decimal(10, 2)
+
+flags:
+  send_anonymous_usage_stats: false
