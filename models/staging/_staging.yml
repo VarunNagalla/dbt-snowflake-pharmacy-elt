@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: stg_members
+    columns:
+      - name: member_id
+        tests: [unique, not_null]
+      - name: plan_code
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["COMM-PPO", "COMM-HMO", "MEDICARE-D", "MEDICAID"]
+
+  - name: stg_pharmacies
+    columns:
+      - name: pharmacy_id
+        tests: [unique, not_null]
+
+  - name: stg_fills
+    description: One row per prescription fill, typed and de-duplicated.
+    columns:
+      - name: fill_id
+        tests: [unique, not_null]
+      - name: member_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_members')
+                field: member_id
+      - name: ndc_code
+        tests:
+          - relationships:
+              arguments:
+                to: ref('drug_reference')
+                field: ndc_code
+      - name: days_supply
+        tests: [not_null, not_negative]
+      - name: plan_paid
+        tests: [not_negative]
