@@ -1,0 +1,9 @@
+snapshots:
+  - name: members_snapshot
+    relation: ref('stg_members')
+    description: SCD Type 2 history of member plan and state changes.
+    config:
+      schema: snapshots
+      unique_key: member_id
+      strategy: check
+      check_cols: [plan_code, state]
